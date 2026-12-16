@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "nvim-config": {
+      "commit": "326bc3d743d6d6da002210065c902692478ac72b",
+      "computedHash": "6f0cd0bba03d0daf99222cb343ca9d67565cd48b4fcb3f6e92f9c05f41f9f69b",
+      "skillPath": "stow/shared/.claude/skills/nvim-config/SKILL.md",
+      "source": "fredrikaverpil/dotfiles",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
