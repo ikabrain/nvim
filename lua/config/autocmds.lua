@@ -16,3 +16,37 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 2
   end,
 })
+
+-- PDFs open in Zathura, and every Zathura this Neovim started closes with it.
+-- VimTeX detaches its viewer, so tag child processes by env var and find them on exit.
+-- ponytail: Linux only (/proc), and nothing runs if Neovim is SIGKILLed
+vim.env.NVIM_ZATHURA_OWNER = tostring(vim.fn.getpid())
+
+vim.api.nvim_create_autocmd("BufReadCmd", {
+  pattern = { "*.pdf", "*.PDF" },
+  callback = function(ev)
+    if vim.fn.executable("zathura") == 0 then
+      vim.notify("zathura is not installed, cannot open " .. ev.file, vim.log.levels.ERROR)
+      return
+    end
+    vim.fn.jobstart({ "zathura", vim.fn.fnamemodify(ev.file, ":p") })
+    vim.schedule(function()
+      Snacks.bufdelete(ev.buf)
+    end)
+  end,
+})
+
+vim.api.nvim_create_autocmd("VimLeavePre", {
+  callback = function()
+    local tag = "\0NVIM_ZATHURA_OWNER=" .. vim.fn.getpid() .. "\0"
+    for _, pid in ipairs(vim.fn.systemlist({ "pgrep", "-x", "zathura" })) do
+      local file = io.open("/proc/" .. pid .. "/environ", "rb")
+      if file then
+        if ("\0" .. file:read("*a")):find(tag, 1, true) then
+          vim.uv.kill(tonumber(pid), "sigterm")
+        end
+        file:close()
+      end
+    end
+  end,
+})
