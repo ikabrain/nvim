@@ -29,7 +29,16 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
       vim.notify("zathura is not installed, cannot open " .. ev.file, vim.log.levels.ERROR)
       return
     end
-    vim.fn.jobstart({ "zathura", vim.fn.fnamemodify(ev.file, ":p") })
+    vim.fn.jobstart({ "zathura", vim.fn.fnamemodify(ev.file, ":p") }, {
+      -- zathura stays running with a blank window when it fails, so surface its errors
+      on_stderr = function(_, lines)
+        for _, line in ipairs(lines) do
+          if line:match("^error:") then
+            vim.notify("zathura: " .. line, vim.log.levels.ERROR)
+          end
+        end
+      end,
+    })
     vim.schedule(function()
       Snacks.bufdelete(ev.buf)
     end)
