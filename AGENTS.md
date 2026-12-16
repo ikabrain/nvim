@@ -21,6 +21,8 @@ Lua is formatted with stylua (`stylua.toml`), 2-space indent.
 After every atomic change, make one commit with a very short Conventional Commit
 subject, e.g. `fix(tex): open zathura`. Never batch unrelated changes.
 
+When all changes are done, ask the user before pushing to GitHub.
+
 ## Requirements
 
 README `## Requirements` is the list of what this config promises and needs:
