@@ -16,12 +16,28 @@ return {
         explorer = {
           hidden = true,
           ignored = true,
+          layout = { preset = "default", preview = true }, -- floating window instead of sidebar
+          auto_close = true, -- close when we move focus away
+          jump = { close = true }, -- close when we pick (or 'jump to') a file
         },
-        files = {
-          hidden = true,
-          ignored = true,
-        },
+        files = { hidden = true, ignored = true },
       },
+    },
+  },
+  keys = {
+    {
+      "<leader><space>",
+      function()
+        Snacks.explorer({ cwd = LazyVim.root() })
+      end,
+      desc = "Explorer Snacks (root dir)",
+    },
+    {
+      "<leader>e",
+      function()
+        Snacks.explorer()
+      end,
+      desc = "Explorer (cwd)",
     },
   },
 }

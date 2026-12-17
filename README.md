@@ -12,6 +12,9 @@ git clone git@github.com:ikabrain/nvim.git ~/.config/nvim && nvim
 
 - PDFs open in Zathura, attached to Neovim: quitting Neovim closes every Zathura
   it started, including VimTeX's viewer, and no others (Linux only).
+- The Snacks explorer floats, shows hidden and git-ignored files as a full tree,
+  and closes once a file is opened. `<leader><space>` opens it at the project
+  root, `<leader>e` at the cwd.
 
 ### Tools
 
