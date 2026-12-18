@@ -15,6 +15,7 @@ git clone git@github.com:ikabrain/nvim.git ~/.config/nvim && nvim
 - The Snacks explorer floats, shows hidden and git-ignored files as a full tree,
   and closes once a file is opened. `<leader><space>` opens it at the project
   root, `<leader>e` at the cwd.
+- `:restart` after `nvim <dir>` restores the session without reopening the explorer.
 
 ### Tools
 
