@@ -9,7 +9,7 @@
 
 -- 2-spaced <Tab>: Langs that are exceptions to default 4-space
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "toml", "yaml", "json", "lua" },
+  pattern = { "toml", "yaml", "json", "lua", "tex" },
   callback = function()
     vim.opt_local.shiftwidth = 2
     vim.opt_local.tabstop = 2
