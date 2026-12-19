@@ -1,6 +1,7 @@
 return {
   "folke/snacks.nvim",
   opts = {
+    explorer = { enabled = false }, -- yazi.nvim handles directories and the explorer keys
     image = {
       enabled = true,
       doc = {
@@ -13,31 +14,15 @@ return {
     },
     picker = {
       sources = {
-        explorer = {
-          hidden = true,
-          ignored = true,
-          layout = { preset = "default", preview = true }, -- floating window instead of sidebar
-          auto_close = true, -- close when we move focus away
-          jump = { close = true }, -- close when we pick (or 'jump to') a file
-        },
         files = { hidden = true, ignored = true },
       },
-    },
-  },
-  keys = {
-    {
-      "<leader><space>",
-      function()
-        Snacks.explorer({ cwd = LazyVim.root() })
-      end,
-      desc = "Explorer Snacks (root dir)",
-    },
-    {
-      "<leader>e",
-      function()
-        Snacks.explorer()
-      end,
-      desc = "Explorer (cwd)",
+      win = {
+        input = {
+          keys = {
+            ["<C-y>"] = { "yazi_copy_relative_path", mode = { "n", "i" } },
+          },
+        },
+      },
     },
   },
 }

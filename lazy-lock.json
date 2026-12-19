@@ -56,5 +56,6 @@
   "vim-dadbod-ui": { "branch": "master", "commit": "1edcd6540ef1b248909734d48db05ed902666d93" },
   "vimtex": { "branch": "master", "commit": "fe5f36bf024b12388c70b1027a75568d3b763146" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
-  "yanky.nvim": { "branch": "main", "commit": "edcbe0f6d693b9e7860626094f886a2d79cfe63b" }
+  "yanky.nvim": { "branch": "main", "commit": "edcbe0f6d693b9e7860626094f886a2d79cfe63b" },
+  "yazi.nvim": { "branch": "main", "commit": "d8bd4cc258fdbe2bad71a383d390a96c80ecb628" }
 }

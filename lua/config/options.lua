@@ -11,7 +11,7 @@ vim.opt.shiftwidth = 4 -- spaces in one indent level
 vim.opt.softtabstop = -1 -- how many cols the cursor moves when we press <Tab>; -1 means "same as shiftwidth"
 vim.opt.tabstop = 4 -- display width of real tabs
 
--- On `:restart`, IGNORE ARGUMENTS: fixes `Snacks.picker` opening after `:restart` when it should only auto-open after `nvim <dir>`!
+-- On `:restart`, IGNORE ARGUMENTS: fixes yazi opening after `:restart` when it should only auto-open after `nvim <dir>`!
 if vim.v.startreason == "restart" and vim.fn.argc() > 0 then
   vim.cmd("%argdelete | %bwipeout") -- the session reopens everything
 end
