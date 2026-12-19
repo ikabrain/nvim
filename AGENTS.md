@@ -21,6 +21,9 @@ Lua is formatted with stylua (`stylua.toml`), 2-space indent.
 After every atomic change, make one commit with a very short Conventional Commit
 subject, e.g. `fix(tex): open zathura`. Never batch unrelated changes.
 
+Plugin version bumps in `lazy-lock.json` get their own commit without asking,
+e.g. `chore(lock): update plugins`. A new plugin's lock entry goes with that plugin.
+
 When all changes are done, ask the user before pushing to GitHub.
 
 ## Requirements
