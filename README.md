@@ -16,6 +16,7 @@ git clone git@github.com:ikabrain/nvim.git ~/.config/nvim && nvim
   `<leader><space>` at the project root, `<leader>e` at the cwd, `<leader>E` at
   the current file. `<c-s>` inside yazi greps that directory with Snacks.picker.
 - `:restart` after `nvim <dir>` restores the session without reopening yazi.
+- `nvim <dir>` makes `<dir>` the working directory, so root-dir keys start there.
 
 ### Tools
 

@@ -15,3 +15,9 @@ vim.opt.tabstop = 4 -- display width of real tabs
 if vim.v.startreason == "restart" and vim.fn.argc() > 0 then
   vim.cmd("%argdelete | %bwipeout") -- the session reopens everything
 end
+
+-- `nvim <dir>` (also yazi's Enter on a folder): make <dir> the cwd, else LazyVim.root() falls back to the parent
+local dir = vim.fn.argv(0)
+if vim.fn.argc() == 1 and type(dir) == "string" and vim.fn.isdirectory(dir) == 1 then
+  vim.fn.chdir(dir)
+end
